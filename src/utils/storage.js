@@ -1,31 +1,33 @@
-function setLocalStorage(auth) {
-  const user = auth.user;
+const LEGACY_AUTH_KEYS = [
+  "accessToken",
+  "username",
+  "id",
+  "firstname",
+  "lastname",
+  "isAdmin",
+];
 
-  localStorage.setItem("accessToken", auth.accessToken);
-  localStorage.setItem("refreshToken", auth.refreshToken);
-  localStorage.setItem("username", user.username ?? "");
-  localStorage.setItem("id", user.id ?? "");
-  localStorage.setItem("firstname", user.firstName ?? "");
-  localStorage.setItem("lastname", user.lastName ?? "");
-  localStorage.setItem("isAdmin", String(Boolean(user.admin)));
+function clearLegacyAuthData() {
+  for (const key of LEGACY_AUTH_KEYS) localStorage.removeItem(key);
 }
 
-function unsetLocalStorage() {
-  localStorage.removeItem("accessToken");
+function getRefreshToken() {
+  clearLegacyAuthData();
+  return localStorage.getItem("refreshToken");
+}
+
+function setRefreshToken(token) {
+  clearLegacyAuthData();
+  localStorage.setItem("refreshToken", token);
+}
+
+function clearRefreshToken() {
+  clearLegacyAuthData();
   localStorage.removeItem("refreshToken");
-  localStorage.removeItem("username");
-  localStorage.removeItem("id");
-  localStorage.removeItem("firstname");
-  localStorage.removeItem("lastname");
-  localStorage.removeItem("isAdmin");
 }
 
-function updateLocalAuthTokens(auth) {
-  localStorage.setItem("accessToken", auth.accessToken);
-
-  if (typeof auth.refreshToken === "string" && auth.refreshToken.length > 0) {
-    localStorage.setItem("refreshToken", auth.refreshToken);
-  }
+function isAdminSession(auth) {
+  return auth?.role === "ADMIN" || auth?.role === "ROLE_ADMIN";
 }
 
-export { setLocalStorage, unsetLocalStorage, updateLocalAuthTokens };
+export { clearRefreshToken, getRefreshToken, isAdminSession, setRefreshToken };

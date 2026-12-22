@@ -19,7 +19,7 @@ export default function CollectionHero({
   children,
 }) {
   return (
-    <section className="home-paper-texture relative grid items-center gap-8 overflow-hidden rounded-[2rem] border border-[#fff6e08c] bg-[#ead8b5] p-6 text-[#34251d] shadow-[0_28px_80px_rgba(8,3,4,0.28)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-14">
+    <section className="home-paper-texture motion-page relative grid items-center gap-8 overflow-hidden rounded-[2rem] border border-[#fff6e08c] bg-[#ead8b5] p-6 text-[#34251d] shadow-[0_28px_80px_rgba(8,3,4,0.28)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-14">
       <div className="relative z-10">
         {returnTo && (
           <Link

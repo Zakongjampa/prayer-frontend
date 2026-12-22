@@ -97,7 +97,7 @@ export default function Home() {
           className="max-w-2xl"
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="motion-stagger grid gap-4 md:grid-cols-3">
           {features.map((feature, index) => (
             <article
               className="rounded-2xl border border-[#eed8b32b] bg-[#eed8b30e] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#eed8b352] hover:bg-[#eed8b317] motion-reduce:transition-none motion-reduce:hover:transform-none sm:p-7"
@@ -134,7 +134,7 @@ export default function Home() {
           className="max-w-2xl"
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="motion-stagger grid gap-4 md:grid-cols-2">
           <article className="rounded-2xl border border-[#eed8b333] bg-[linear-gradient(145deg,rgba(238,216,179,0.09),rgba(238,216,179,0.035)),rgba(36,16,18,0.4)] p-6 sm:p-8">
             <span className="mb-5 flex size-12 items-center justify-center rounded-full border border-[#e7c98f3d] bg-[#e7c98f1a] text-[#e7c98f]">
               {createElement(LibraryBig, {

@@ -26,7 +26,7 @@ function SearchResultSection({ title, type, items, error, onClose }) {
       ) : items.length === 0 ? (
         <p className="text-sm text-[#f4e9d294]">No {title.toLowerCase()} found.</p>
       ) : (
-        <ul className="space-y-2">
+        <ul className="motion-stagger space-y-2">
           {items.map((item, index) => {
             const id = item.id ?? item.bookId ?? item.number;
             const name = item.name || item.title || "Untitled";
@@ -175,7 +175,7 @@ export default function SearchOverlay({ scope, onClose }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="mx-auto flex h-full w-full max-w-5xl flex-col">
+      <div className="motion-dialog mx-auto flex h-full w-full max-w-5xl flex-col">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d3a77c]">

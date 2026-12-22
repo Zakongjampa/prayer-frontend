@@ -1,7 +1,8 @@
-import apiClient from "./apiClient";
+import apiClient, { setAuthTokens } from "./apiClient";
 
 export async function loginUser(credentials) {
   const response = await apiClient.post("/auth/login", credentials);
+  setAuthTokens(response.data);
   return response.data;
 }
 
@@ -17,7 +18,7 @@ export async function registerUser(user) {
   return response.data;
 }
 
-export { refreshAuthTokens } from "./apiClient";
+export { refreshAuthTokens, restoreAuthSession } from "./apiClient";
 
 export async function logoutUser(refreshToken) {
   const response = await apiClient.post("/auth/logout", { refreshToken });

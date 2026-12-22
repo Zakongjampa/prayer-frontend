@@ -246,7 +246,7 @@ export default function Books({ userId }) {
           }
         >
           <>
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="motion-stagger grid gap-3 md:grid-cols-2">
               {books.map((book, index) => (
                 <CollectionItemLink
                   key={getBookId(book) ?? `${book.title ?? book.name}-${index}`}
@@ -291,7 +291,7 @@ export default function Books({ userId }) {
                 : null
             }
           >
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="motion-stagger grid gap-3 md:grid-cols-2">
               {favoriteBooks.map((book, index) => (
                 <CollectionItemLink
                   key={getBookId(book) ?? `${book.title ?? book.name}-${index}`}
@@ -328,7 +328,7 @@ export default function Books({ userId }) {
                 : null
             }
           >
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="motion-stagger grid gap-3 md:grid-cols-2">
               {bookmarkedBooks.map((book) => (
                 <CollectionItemLink
                   key={book.id}
@@ -365,7 +365,7 @@ export default function Books({ userId }) {
             featuredBooks.length === 0 ? "No featured books to show yet." : null
           }
         >
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="motion-stagger grid gap-3 md:grid-cols-2">
             {featuredBooks.map((book, index) => (
               <CollectionItemLink
                 key={getBookId(book) ?? index}

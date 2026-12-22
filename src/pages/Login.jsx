@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
 import { loginUser } from "../services/authService";
-import { setLocalStorage } from "../utils/storage";
+import { isAdminSession } from "../utils/storage";
 
 const inputClassName =
   "mt-2 w-full rounded-xl border border-[#8b68442e] bg-[#fffaf0b8] px-4 py-3 text-[#5f2d26] outline-none transition placeholder:text-[#927e69] focus:border-[#9b4635] focus:ring-2 focus:ring-[#9b463526]";
 
-export default function Login({ setUserId }) {
+export default function Login({ onLogin }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -25,10 +25,9 @@ export default function Login({ setUserId }) {
         password: password,
       });
 
-      setLocalStorage(auth);
-      setUserId(auth.user.id);
+      onLogin(auth);
 
-      navigate("/");
+      navigate(isAdminSession(auth) ? "/admin" : "/", { replace: true });
     } catch (err) {
       setError(
         err.response?.data?.message ||

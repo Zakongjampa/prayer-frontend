@@ -10,7 +10,7 @@ export default function AuthLayout({
 }) {
   return (
     <main className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-6xl items-center px-4 py-8 text-[#f4e9d2] sm:px-6 sm:py-12 lg:px-8">
-      <section className="relative grid w-full overflow-hidden rounded-[2rem] border border-[#fff6e026] bg-[linear-gradient(145deg,rgba(238,216,179,0.07),rgba(238,216,179,0.025)),rgba(36,16,18,0.68)] shadow-[0_28px_80px_rgba(8,3,4,0.3)] lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="motion-page relative grid w-full overflow-hidden rounded-[2rem] border border-[#fff6e026] bg-[linear-gradient(145deg,rgba(238,216,179,0.07),rgba(238,216,179,0.025)),rgba(36,16,18,0.68)] shadow-[0_28px_80px_rgba(8,3,4,0.3)] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative flex flex-col justify-center overflow-hidden p-7 sm:p-10 lg:p-14">
           <div
             className="pointer-events-none absolute -left-24 top-1/4 size-72 rounded-full border border-[#e7c98f1a]"

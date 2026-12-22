@@ -24,7 +24,7 @@ export default function CollectionActionLink({
       {Icon && <Icon size={iconSize} aria-hidden="true" />}
     </>
   );
-  const classes = `${variants[variant]} ${className}`.trim();
+  const classes = `${variants[variant]} motion-press ${className}`.trim();
 
   if (href) {
     return (

@@ -272,8 +272,8 @@ export default function ReadBook({ userId }) {
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-5xl px-1 pb-4 text-[#f4e9d2] sm:px-6 sm:pb-10 lg:px-8">
-      <header className="sticky top-0 z-30 -mx-1 mb-4 border-b border-[#eed8b333] bg-[#2a1619]/95 px-1 py-2 backdrop-blur sm:-mx-6 sm:mb-8 sm:px-6 sm:py-4 lg:-mx-8 lg:px-8">
+    <main className="motion-page mx-auto min-h-screen w-full max-w-5xl px-1 pb-4 text-[#f4e9d2] sm:px-6 sm:pb-10 lg:px-8">
+      <header className="-mx-1 mb-4 border-b border-[#eed8b333] bg-[#2a1619]/95 px-1 py-2 sm:-mx-6 sm:mb-8 sm:px-6 sm:py-4 lg:-mx-8 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between gap-3">
             <Link
@@ -283,71 +283,12 @@ export default function ReadBook({ userId }) {
               <ArrowLeft size={17} aria-hidden="true" />
               Library
             </Link>
-            <div className="flex flex-wrap items-center justify-end gap-1">
-              <ReadingFontSelector
-                value={font.id}
-                onChange={selectFont}
-              />
-              <span
-                aria-live="polite"
-                className="mr-2 whitespace-nowrap text-sm text-[#f4e9d2b8]"
-              >
-                Page {pageNumber}
-                {totalPages != null ? ` of ${totalPages}` : ""}
-              </span>
-              <button
-                className="inline-flex size-9 items-center justify-center rounded-full border border-[#eed8b352] text-[#f4e9d2] transition hover:bg-[#eed8b317] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d3a77c] disabled:cursor-not-allowed disabled:opacity-40"
-                type="button"
-                aria-label="Decrease text size"
-                onClick={() => setFontSize((size) => Math.max(16, size - 2))}
-                disabled={fontSize <= 16}
-              >
-                <Minus size={16} aria-hidden="true" />
-              </button>
-              <button
-                className="inline-flex size-9 items-center justify-center rounded-full border border-[#eed8b352] text-[#f4e9d2] transition hover:bg-[#eed8b317] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d3a77c] disabled:cursor-not-allowed disabled:opacity-40"
-                type="button"
-                aria-label="Increase text size"
-                onClick={() => setFontSize((size) => Math.min(28, size + 2))}
-                disabled={fontSize >= 28}
-              >
-                <Plus size={16} aria-hidden="true" />
-              </button>
-            </div>
+            <span aria-live="polite" className="whitespace-nowrap text-sm text-[#f4e9d2b8]">
+              Page {pageNumber}{totalPages != null ? ` of ${totalPages}` : ""}
+            </span>
           </div>
           <div className="mt-3 text-center">
-            <div className="relative">
-              <h1
-                className="truncate px-12 text-lg font-semibold tracking-tight sm:text-xl"
-                id="book-reader-title"
-              >
-                {title}
-              </h1>
-              {userId != null && (
-                <button
-                  className="absolute right-0 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#eed8b352] text-[#f4e9d2] transition hover:bg-[#eed8b317] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d3a77c] disabled:cursor-not-allowed disabled:opacity-50"
-                  type="button"
-                  onClick={handleFavoriteToggle}
-                  aria-label={
-                    favoritesLoading
-                      ? "Checking favorite status"
-                      : favoriteMutationLoading
-                        ? "Saving favorite status"
-                        : isFavorite
-                          ? `Remove ${title} from favorites`
-                          : `Add ${title} to favorites`
-                  }
-                  aria-pressed={isFavorite}
-                  disabled={favoritesLoading || favoriteMutationLoading}
-                >
-                  <Heart
-                    size={18}
-                    fill={isFavorite ? "currentColor" : "none"}
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
-            </div>
+            <h1 className="mb-1 break-words text-lg font-semibold tracking-tight sm:text-xl" id="book-reader-title">{title}</h1>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
               {book.author && (
                 <p className="text-sm text-[#f4e9d2a6]">{book.author}</p>
@@ -358,6 +299,50 @@ export default function ReadBook({ userId }) {
                 {favoriteError}
               </p>
             )}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#eed8b333] pt-3">
+            <ReadingFontSelector value={font.id} onChange={selectFont} />
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1 rounded-full border border-[#eed8b352] bg-[#eed8b30e] p-1" role="group" aria-label="Text size">
+                <button
+                  className="inline-flex size-9 items-center justify-center rounded-full text-[#f4e9d2] transition hover:bg-[#eed8b329] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d3a77c] disabled:cursor-not-allowed disabled:opacity-40"
+                  type="button"
+                  aria-label="Decrease text size"
+                  onClick={() => setFontSize((size) => Math.max(16, size - 2))}
+                  disabled={fontSize <= 16}
+                >
+                  <Minus size={18} aria-hidden="true" />
+                </button>
+                <span className="min-w-11 text-center text-xs font-semibold tabular-nums text-[#f4e9d2]" aria-live="polite">{fontSize}px</span>
+                <button
+                  className="inline-flex size-9 items-center justify-center rounded-full text-[#f4e9d2] transition hover:bg-[#eed8b329] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d3a77c] disabled:cursor-not-allowed disabled:opacity-40"
+                  type="button"
+                  aria-label="Increase text size"
+                  onClick={() => setFontSize((size) => Math.min(28, size + 2))}
+                  disabled={fontSize >= 28}
+                >
+                  <Plus size={18} aria-hidden="true" />
+                </button>
+              </div>
+              {userId != null ? (
+                <button
+                  className="motion-heart motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#eed8b352] bg-[#783b30] px-4 text-sm font-semibold text-[#fff7ea] transition hover:bg-[#5f2d26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d3a77c] disabled:cursor-not-allowed disabled:opacity-50"
+                  type="button"
+                  onClick={handleFavoriteToggle}
+                  aria-label={favoritesLoading ? "Checking favorite status" : favoriteMutationLoading ? "Saving favorite status" : isFavorite ? `Remove ${title} from favorites` : `Add ${title} to favorites`}
+                  aria-pressed={isFavorite}
+                  disabled={favoritesLoading || favoriteMutationLoading}
+                >
+                  <Heart size={18} fill={isFavorite ? "currentColor" : "none"} aria-hidden="true" />
+                  {isFavorite ? "Favorited" : "Favorite"}
+                </button>
+              ) : (
+                <Link to="/login" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#eed8b352] px-4 text-sm font-semibold !text-[#f4e9d2] !no-underline transition hover:bg-[#eed8b317] hover:!text-[#fff7ea]">
+                  <Heart size={18} aria-hidden="true" />
+                  Sign in to favorite
+                </Link>
+              )}
+            </div>
           </div>
           {totalPages > 0 && (
             <div
@@ -411,7 +396,7 @@ export default function ReadBook({ userId }) {
             No pages are available for this book yet.
           </p>
         ) : (
-          <article className="home-manuscript-texture overflow-hidden rounded-2xl border border-[#fff6e08c] bg-[#f4e8cf] text-[#4d372b] shadow-[0_22px_55px_rgba(8,3,4,0.22)] sm:rounded-[1.75rem]">
+          <article className="home-manuscript-texture motion-panel overflow-hidden rounded-2xl border border-[#fff6e08c] bg-[#f4e8cf] text-[#4d372b] shadow-[0_22px_55px_rgba(8,3,4,0.22)] sm:rounded-[1.75rem]">
             <div className="flex items-center justify-between border-b border-[#6f4c2f24] px-3 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#8c765f] sm:px-8 sm:py-4 sm:tracking-[0.18em]">
               <span className="inline-flex items-center gap-2">
                 <BookOpen size={16} aria-hidden="true" />

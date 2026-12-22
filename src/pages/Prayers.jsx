@@ -200,7 +200,7 @@ export default function Prayers({ userId }) {
           emptyMessage={prayers.length === 0 ? "No prayers found." : null}
         >
           <>
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="motion-stagger grid gap-3 md:grid-cols-2">
               {prayers.map((prayer, index) => (
                 <CollectionItemLink
                   key={prayer.id ?? prayer.number ?? `${prayer.name}-${index}`}
@@ -244,7 +244,7 @@ export default function Prayers({ userId }) {
                 : null
             }
           >
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="motion-stagger grid gap-3 md:grid-cols-2">
               {myPrayers.map((prayer, index) => (
                 <CollectionItemLink
                   key={prayer.id ?? prayer.number ?? `${prayer.name}-${index}`}
@@ -278,7 +278,7 @@ export default function Prayers({ userId }) {
             topPrayers.length === 0 ? "No popular prayers to show yet." : null
           }
         >
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="motion-stagger grid gap-3 md:grid-cols-2">
             {topPrayers.map((prayer, index) => (
               <CollectionItemLink
                 key={prayer.id ?? prayer.number ?? `${prayer.name}-${index}`}

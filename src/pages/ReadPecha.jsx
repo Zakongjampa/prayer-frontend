@@ -7,7 +7,7 @@ import useReadingFont from "../hooks/useReadingFont";
 import { getPrayerById } from "../services/prayerService";
 import "./Home.css";
 
-export default function ReadPecha({ userId, likedPrayers, handleLikeButton }) {
+export default function ReadPecha({ userId, likedPrayers, likeError, handleLikeButton }) {
   const { id } = useParams();
   const { font, selectFont } = useReadingFont();
   const [prayerResult, setPrayerResult] = useState({
@@ -68,7 +68,7 @@ export default function ReadPecha({ userId, likedPrayers, handleLikeButton }) {
   const liked = likedPrayers.includes(prayerId);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-1 pb-4 pt-3 text-[#f4e9d2] sm:px-6 sm:pb-12 sm:pt-5 lg:px-8">
+    <main className="motion-page mx-auto w-full max-w-6xl px-1 pb-4 pt-3 text-[#f4e9d2] sm:px-6 sm:pb-12 sm:pt-5 lg:px-8">
       <Link
         className="mb-4 inline-flex items-center gap-2 !text-[#d3a77c] !no-underline transition hover:!text-[#f4e9d2] sm:mb-6"
         to="/prayers"
@@ -98,7 +98,7 @@ export default function ReadPecha({ userId, likedPrayers, handleLikeButton }) {
         <div className="relative z-10 flex items-center justify-start lg:justify-center">
           {userId != null && (
             <button
-              className="inline-flex items-center gap-3 rounded-full bg-[#783b30] px-6 py-3 font-semibold text-[#fff7ea] shadow-[0_7px_18px_rgba(74,31,25,0.18)] transition duration-150 hover:-translate-y-0.5 hover:bg-[#5f2d26] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#bd795e] motion-reduce:transition-none motion-reduce:hover:transform-none"
+              className="motion-heart motion-press inline-flex items-center gap-3 rounded-full bg-[#783b30] px-6 py-3 font-semibold text-[#fff7ea] shadow-[0_7px_18px_rgba(74,31,25,0.18)] transition duration-150 hover:-translate-y-0.5 hover:bg-[#5f2d26] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#bd795e] motion-reduce:transition-none motion-reduce:hover:transform-none"
               type="button"
               onClick={() => handleLikeButton(prayerId)}
               aria-pressed={liked}
@@ -114,6 +114,12 @@ export default function ReadPecha({ userId, likedPrayers, handleLikeButton }) {
           )}
         </div>
       </section>
+
+      {likeError && (
+        <p role="alert" className="mx-auto mt-4 max-w-5xl rounded-xl border border-[#ffb8a833] bg-[#a8323210] px-4 py-3 text-[#ffb8a8]">
+          {likeError}
+        </p>
+      )}
 
       <article className="home-manuscript-texture relative mx-auto mt-4 max-w-5xl overflow-hidden rounded-2xl border border-[#fff6e08c] bg-[#f4e8cf] text-[#4d372b] shadow-[0_22px_55px_rgba(8,3,4,0.22)] sm:mt-8 sm:rounded-[1.75rem]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#6f4c2f24] px-3 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#8c765f] sm:gap-3 sm:px-10 sm:py-4 sm:tracking-[0.18em]">
