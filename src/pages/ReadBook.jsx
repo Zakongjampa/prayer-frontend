@@ -7,9 +7,9 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import { Link, useParams } from "react-router-dom";
 import ReadingFontSelector from "../components/ReadingFontSelector";
+import VerseMarkdown from "../components/VerseMarkdown";
 import useReadingFont from "../hooks/useReadingFont";
 import {
   getPublishedBook,
@@ -407,13 +407,13 @@ export default function ReadBook({ userId }) {
             <div className="px-3 py-5 sm:px-10 sm:py-12 lg:px-16 lg:py-16">
               {pageContent ? (
                 <div
-                  className="mx-auto max-w-3xl leading-[1.8] text-[#4d372b] sm:leading-[1.95] [&_a]:text-[#8d3c2d] [&_a]:underline [&_blockquote]:my-6 sm:[&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:border-[#9b4635] [&_blockquote]:pl-4 sm:[&_blockquote]:pl-5 [&_blockquote]:italic [&_h1]:mb-5 [&_h1]:mt-8 sm:[&_h1]:mt-10 [&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:mb-4 [&_h2]:mt-7 sm:[&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:mb-2 [&_ol]:my-5 sm:[&_ol]:my-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 sm:[&_p]:mb-7 [&_p]:border-b [&_p]:border-[#5b43311f] [&_p]:pb-4 sm:[&_p]:pb-5 [&_ul]:my-5 sm:[&_ul]:my-6 [&_ul]:list-disc [&_ul]:pl-6"
+                  className="mx-auto max-w-3xl text-[#4d372b] [&_a]:text-[#8d3c2d] [&_a]:underline [&_blockquote]:my-6 sm:[&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:border-[#9b4635] [&_blockquote]:pl-4 sm:[&_blockquote]:pl-5 [&_blockquote]:italic [&_h1]:mb-5 [&_h1]:mt-8 sm:[&_h1]:mt-10 [&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:mb-4 [&_h2]:mt-7 sm:[&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:mb-2 [&_ol]:my-5 sm:[&_ol]:my-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:my-5 sm:[&_ul]:my-6 [&_ul]:list-disc [&_ul]:pl-6"
                   style={{
                     fontFamily: font.family,
                     fontSize: `${fontSize}px`,
                   }}
                 >
-                  <ReactMarkdown>{pageContent}</ReactMarkdown>
+                  <VerseMarkdown>{pageContent}</VerseMarkdown>
                 </div>
               ) : (
                 <p className="text-center text-[#766253]">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Pencil, Plus, Save, Trash2, X } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import { Link, useParams } from "react-router-dom";
+import VerseMarkdown from "../components/VerseMarkdown";
 import {
   createPage,
   deletePage,
@@ -220,7 +220,7 @@ export default function ManageBookPages() {
               <div>
                 <label htmlFor="book-page-content" className="block text-sm font-semibold text-[#5f2d26]">Page text</label>
                 <textarea id="book-page-content" rows={14} required className={`${fieldClass} min-h-72 resize-y`} value={form.content} onChange={(event) => setForm((current) => ({ ...current, content: event.target.value }))} placeholder="Enter the complete text for this page" disabled={saving || loadingPage != null} />
-                <p className="mb-0 mt-2 text-xs text-[#766253]">Markdown headings, lists, and emphasis appear in the reader.</p>
+                <p className="mb-0 mt-2 text-xs text-[#766253]">For four-line verses, put each line on its own row and leave a blank line between stanzas. Markdown headings, lists, and emphasis also work.</p>
               </div>
               <button type="submit" className={primaryButtonClass} disabled={saving || loadingPage != null}><Save size={17} aria-hidden="true" />{saving ? "Saving..." : editingNumber == null ? "Save and add next page" : "Save page changes"}</button>
             </div>}
@@ -230,7 +230,7 @@ export default function ManageBookPages() {
             <div className="mb-4 flex items-center gap-2"><BookOpen size={18} className="text-[#d3a77c]" aria-hidden="true" /><h2 className="mb-0 text-lg font-semibold">Page preview</h2></div>
             <div className="home-manuscript-texture min-h-36 overflow-hidden rounded-xl border border-[#fff6e08c] bg-[#f4e8cf] p-5 text-[#4d372b]">
               <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#8d4836]">Page {form.pageNumber || "—"}</p>
-              {form.content.trim() ? <div className="break-words leading-8 [&_h1]:mb-4 [&_h1]:text-2xl [&_h2]:mb-3 [&_h2]:text-xl [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6"><ReactMarkdown>{form.content}</ReactMarkdown></div> : <p className="text-sm text-[#766253]">Your page text will appear here as you write.</p>}
+              {form.content.trim() ? <div className="break-words [&_h1]:mb-4 [&_h1]:text-2xl [&_h2]:mb-3 [&_h2]:text-xl [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"><VerseMarkdown>{form.content}</VerseMarkdown></div> : <p className="text-sm text-[#766253]">Your page text will appear here as you write.</p>}
             </div>
           </aside>
         </div>

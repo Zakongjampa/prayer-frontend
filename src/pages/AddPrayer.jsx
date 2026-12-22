@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Save } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import { Link } from "react-router-dom";
+import VerseMarkdown from "../components/VerseMarkdown";
 import { createPrayer } from "../services/prayerService";
 
 const emptyForm = { name: "", content: "" };
@@ -85,7 +85,7 @@ export default function AddPrayer() {
             <div>
               <label htmlFor="prayer-content" className="block text-sm font-semibold text-[#5f2d26]">Full prayer text <span aria-hidden="true">*</span></label>
               <textarea id="prayer-content" name="content" className={`${fieldClass} min-h-80 resize-y`} rows={16} value={form.content} onChange={(event) => updateField("content", event.target.value)} placeholder="Enter the complete prayer text" required disabled={saving} />
-              <p className="mb-0 mt-2 text-xs text-[#766253]">Use blank lines for paragraphs. You can also use Markdown for headings, lists, and emphasis.</p>
+              <p className="mb-0 mt-2 text-xs text-[#766253]">For four-line verses, put each line on its own row and leave a blank line between stanzas. Markdown headings, lists, and emphasis also work.</p>
             </div>
           </div>
 
@@ -106,8 +106,8 @@ export default function AddPrayer() {
           <div className="home-manuscript-texture min-h-64 overflow-hidden rounded-2xl border border-[#fff6e08c] bg-[#f4e8cf] p-5 text-[#4d372b] sm:p-7">
             <h3 className="mb-5 break-words text-2xl font-semibold text-[#5f2d26]">{form.name.trim() || "Prayer name"}</h3>
             {form.content.trim() ? (
-              <div className="break-words leading-8 [&_h1]:mb-4 [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6">
-                <ReactMarkdown>{form.content}</ReactMarkdown>
+              <div className="break-words [&_h1]:mb-4 [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6">
+                <VerseMarkdown>{form.content}</VerseMarkdown>
               </div>
             ) : (
               <p className="text-sm text-[#766253]">Your prayer text will appear here as you write.</p>

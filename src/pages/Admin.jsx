@@ -157,6 +157,7 @@ function AdminSection({ type, list, getOne, update, remove }) {
           <label className="block text-sm font-semibold text-[#5f2d26]">
             Content
             <textarea className={`mt-2 ${inputClass}`} rows={10} value={form.content} onChange={(event) => setForm({ ...form, content: event.target.value })} required />
+            <span className="mt-2 block text-xs font-normal text-[#766253]">For four-line verses, put each line on its own row and leave a blank line between stanzas.</span>
           </label>
           <div className="flex gap-3">
             <button type="submit" disabled={formLoading} className={buttonClass}>
