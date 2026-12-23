@@ -332,9 +332,11 @@ export default function Books({ userId }) {
               {bookmarkedBooks.map((book) => (
                 <CollectionItemLink
                   key={book.id}
-                  to={`/books/${book.id}`}
+                  to={book.resumePageNumber == null
+                    ? `/books/${book.id}`
+                    : `/books/${book.id}?pageNumber=${book.resumePageNumber}`}
                   title={book.title}
-                  subtitle={`${book.pageCount} bookmarked ${
+                  subtitle={`${book.resumePageNumber == null ? "" : `Continue at page ${book.resumePageNumber} · `}${book.pageCount} bookmarked ${
                     book.pageCount === 1 ? "page" : "pages"
                   }`}
                 />

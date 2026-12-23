@@ -25,7 +25,7 @@ function getBookmarkPage(response) {
   throw new Error("The bookmarks service returned an unexpected response.");
 }
 
-export async function getBookmarkedBooks() {
+export async function getAllBookmarks() {
   const firstPage = getBookmarkPage(
     await getBookmarks({ page: 0, size: BOOKMARK_PAGE_SIZE }),
   );
@@ -36,10 +36,14 @@ export async function getBookmarkedBooks() {
       ),
     ),
   );
-  const bookmarks = [
+  return [
     ...firstPage.items,
     ...remainingPages.flatMap((page) => page.items),
   ];
+}
+
+export async function getBookmarkedBooks() {
+  const bookmarks = await getAllBookmarks();
   const books = new Map();
 
   for (const bookmark of bookmarks) {
@@ -52,9 +56,13 @@ export async function getBookmarkedBooks() {
       id: bookmark.bookId,
       title: bookmark.bookTitle || "Untitled book",
       pageNumbers: new Set(),
+      resumePageNumber: null,
     };
     if (Number.isInteger(bookmark.pageNumber)) {
       book.pageNumbers.add(bookmark.pageNumber);
+      if (book.resumePageNumber == null) {
+        book.resumePageNumber = bookmark.pageNumber;
+      }
     }
     books.set(key, book);
   }
